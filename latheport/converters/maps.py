@@ -4,6 +4,7 @@ Standard library only: everything is read into one small model of waypoints and 
 import csv
 import io
 import json
+import re
 import xml.etree.ElementTree as ET
 import zipfile
 import zlib
@@ -158,7 +159,7 @@ def write_gpx(m: Map) -> bytes:
 
 def _kml_coords(text: str) -> list[Point]:
     pts = []
-    for tup in (text or "").split():
+    for tup in re.sub(r"\s*,\s*", ",", text or "").split():
         parts = tup.split(",")
         lon, lat = _float(parts[0]), _float(parts[1]) if len(parts) > 1 else None
         if lon is not None and lat is not None:

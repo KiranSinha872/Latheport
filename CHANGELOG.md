@@ -4,6 +4,7 @@ Newest first. Each entry is dated by when it landed.
 
 ## Unreleased
 
+- **Fixed: KML and KMZ files with spaces around commas in `<coordinates>`** (such as `-122.0, 37.0, 10`) no longer drop points or fail with "No places or tracks found in this file". Contributed by [@AbuzaidXA](https://github.com/AbuzaidXA) in [#52](https://github.com/crisptech/Latheport/pull/52).
 - **Fixed: notebook outputs with triple backticks and Markdown outputs in HTML**. Notebook outputs or code cells containing `` ``` `` now use a longer code fence in Markdown instead of ending the block early, and `text/markdown` cell outputs render as formatted HTML in `.html` conversions. Contributed by [@helmipradita](https://github.com/helmipradita) in [#54](https://github.com/crisptech/Latheport/pull/54).
 - **Fixed: pictures pasted into a notebook's Markdown cells** no longer come out as broken images. Their `attachment:` references now become the data URIs the cell already holds, in Markdown and in HTML, including names with spaces and `<img src=` references. Contributed by [@helmipradita](https://github.com/helmipradita) in [#15](https://github.com/crisptech/Latheport/pull/15).
 - **Fixed: map conversions.** GeoJSON areas no longer gain a duplicate corner on every conversion, GPX routes keep their description, and the CSV export fills in the description of tracks and routes. Contributed by [@susheelg1197](https://github.com/susheelg1197) in [#11](https://github.com/crisptech/Latheport/pull/11).
