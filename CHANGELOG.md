@@ -4,6 +4,7 @@ Newest first. Each entry is dated by when it landed.
 
 ## Unreleased
 
+- **Fixed: whole numbers beyond 64 bits to PLIST and SQLite** (such as `123456789012345678901234567890` in a JSON file) no longer stop the conversion with "didn't work" or "Python int too large to convert to SQLite INTEGER". They are stored as text with the same digits, and a note names the fields.
 - **Fixed: the PDF note said page labels weren't kept, but they are.** Choosing pages, turning them round, splitting and compressing keep them, so the note now names only accessibility tags as lost, and a test reads the labels back from the result so the two can't drift apart again.
 - **Fixed: JSON to Excel with `/`, `:`, `?`, `*`, `[`, `]` or `\` in a key** no longer stops the conversion with "Invalid character found in sheet title": those characters become `_`, a name already used is numbered, and the conversion notes which sheets were renamed. Contributed by [@juanjopolo25](https://github.com/juanjopolo25) in [#61](https://github.com/crisptech/Latheport/pull/61).
 - **Fixed: GeoJSON with a null `name` or `desc`** no longer writes `<name>None</name>` or `<desc>None</desc>` to GPX and the other map formats, and other properties (`population`, `rating`, `marker-color`) are now named in a note instead of being dropped silently. Contributed by [@juanjopolo25](https://github.com/juanjopolo25) in [#59](https://github.com/crisptech/Latheport/pull/59).
