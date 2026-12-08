@@ -4,6 +4,7 @@ Newest first. Each entry is dated by when it landed.
 
 ## Unreleased
 
+- **Fixed: the PDF note said page labels weren't kept, but they are.** Choosing pages, turning them round, splitting and compressing keep them, so the note now names only accessibility tags as lost, and a test reads the labels back from the result so the two can't drift apart again.
 - **Fixed: JSON to Excel with `/`, `:`, `?`, `*`, `[`, `]` or `\` in a key** no longer stops the conversion with "Invalid character found in sheet title": those characters become `_`, a name already used is numbered, and the conversion notes which sheets were renamed. Contributed by [@juanjopolo25](https://github.com/juanjopolo25) in [#61](https://github.com/crisptech/Latheport/pull/61).
 - **Fixed: GeoJSON with a null `name` or `desc`** no longer writes `<name>None</name>` or `<desc>None</desc>` to GPX and the other map formats, and other properties (`population`, `rating`, `marker-color`) are now named in a note instead of being dropped silently. Contributed by [@juanjopolo25](https://github.com/juanjopolo25) in [#59](https://github.com/crisptech/Latheport/pull/59).
 - **Fixed: vCard numbers written `TEL;WORK;FAX` or `TEL;HOME;FAX`** are labelled "Fax" like `TEL;FAX;WORK`, so the label no longer depends on the order of the types. Contributed by [@juanjopolo25](https://github.com/juanjopolo25) in [#58](https://github.com/crisptech/Latheport/pull/58).
