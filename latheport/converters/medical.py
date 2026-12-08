@@ -19,9 +19,18 @@ SERIES_IN_ONE_FILE = {"gif", "webp", "tiff", "pdf"}
 def _read(src: Path):
     import pydicom
     try:
-        return pydicom.dcmread(str(src), force=True)
+        ds = pydicom.dcmread(str(src), force=True)
     except Exception as exc:
         raise ConversionError(f"Couldn't read this DICOM file: {exc}") from exc
+    if not getattr(ds, "preamble", None) and not any(
+        el.keyword in (
+            "SOPClassUID", "SOPInstanceUID", "StudyInstanceUID", "SeriesInstanceUID",
+            "Modality", "Rows", "Columns", "PixelData", "TransferSyntaxUID",
+        )
+        for el in ds
+    ):
+        raise ConversionError("This is not a DICOM file")
+    return ds
 
 
 def _frames(ds) -> list[Image.Image]:
