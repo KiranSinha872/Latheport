@@ -4,6 +4,7 @@ Newest first. Each entry is dated by when it landed.
 
 ## Unreleased
 
+- **Fixed: vCard numbers written `TEL;WORK;FAX` or `TEL;HOME;FAX`** are labelled "Fax" like `TEL;FAX;WORK`, so the label no longer depends on the order of the types. Contributed by [@juanjopolo25](https://github.com/juanjopolo25) in [#58](https://github.com/crisptech/Latheport/pull/58).
 - **Fixed: XML with namespaces** keeps the prefixes the document wrote (`feed`, `atom:title`, `@xml:lang`) and carries its `xmlns` declarations, so a namespaced feed converts to JSON with readable keys and back to XML that parses to the same namespaced names instead of `_http___www.w3.org_2005_Atom_feed`. Contributed by [@juanjopolo25](https://github.com/juanjopolo25) in [#57](https://github.com/crisptech/Latheport/pull/57).
 - **Fixed: JSON Lines** keeps Unicode line separators inside strings when converting to and from JSON.
 - **Fixed: structured data to XML** keeps empty lists as empty elements and reports renamed keys or characters removed to produce well-formed XML. Contributed by [@AyushPaul26](https://github.com/AyushPaul26) in [#55](https://github.com/crisptech/Latheport/pull/55).
