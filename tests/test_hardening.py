@@ -449,11 +449,9 @@ def test_text_file_named_dcm_is_rejected_and_headerless_dicom_reads(tmp_path):
     ds = Dataset()
     ds.Modality = "CT"
     ds.SOPInstanceUID = "1.2.3.4"
-    ds.is_implicit_VR = True
-    ds.is_little_endian = True
     ds.file_meta = Dataset()
     ds.file_meta.TransferSyntaxUID = ImplicitVRLittleEndian
     real = tmp_path / "no_preamble.dcm"
-    ds.save_as(str(real), enforce_file_format=False)
+    ds.save_as(str(real), enforce_file_format=False, implicit_vr=True, little_endian=True)
     out = pipeline.convert(real, "json", out_dir=tmp_path / "out2")
     assert '"Modality": "CT"' in out.read_text(encoding="utf-8")

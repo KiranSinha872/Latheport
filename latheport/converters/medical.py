@@ -18,6 +18,9 @@ SERIES_IN_ONE_FILE = {"gif", "webp", "tiff", "pdf"}
 
 def _read(src: Path):
     import pydicom
+    head = src.read_bytes()[:132]
+    if head[128:132] != b"DICM" and b"\x00" not in head:
+        raise ConversionError("This is not a DICOM file")
     try:
         ds = pydicom.dcmread(str(src), force=True)
     except Exception as exc:
