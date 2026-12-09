@@ -363,22 +363,40 @@ def _records(data) -> list[dict]:
     if not isinstance(data, list):
         raise ConversionError("Data must be a list of records to become a table")
     out = []
+    columns, used = {}, set()
     for item in data:
         if isinstance(item, dict):
-            out.append({k: _cell(v) for k, v in _flatten(item).items()})
+            out.append({k: _cell(v) for k, v in _flatten(item, columns, used).items()})
         else:
             out.append({"value": _cell(item)})
     return out
 
 
-def _flatten(d: dict, prefix: str = "") -> dict:
+def _flatten(d: dict, columns=None, used=None) -> dict:
+    # Share the path-to-column mapping across records, not just their dotted names.
+    if columns is None:
+        columns = {}
+    if used is None:
+        used = set()
     flat = {}
-    for k, v in d.items():
-        key = f"{prefix}.{k}" if prefix else str(k)
-        if isinstance(v, dict):
-            flat.update(_flatten(v, key))
-        else:
-            flat[key] = v
+
+    def visit(obj, prefix="", path=()):
+        for k, v in obj.items():
+            key = f"{prefix}.{k}" if prefix else str(k)
+            parts = (*path, k)
+            if isinstance(v, dict):
+                visit(v, key, parts)
+            else:
+                if parts not in columns:
+                    name, n = key, 1
+                    while name in used:
+                        n += 1
+                        name = f"{key} {n}"
+                    columns[parts] = name
+                    used.add(name)
+                flat[columns[parts]] = v
+
+    visit(d)
     return flat
 
 
