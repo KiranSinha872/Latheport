@@ -4,7 +4,7 @@ Newest first. Each entry is dated by when it landed.
 
 ## Unreleased
 
-- **Fixed: common calendar date formats in CSV files** (`10/25/26`, `Oct 25 2026`, `25-Oct-2026`, and `25 October 2026`) now produce calendar events. (2026-12-08)
+- **Fixed: common calendar date formats in CSV files** (`10/25/26`, `Oct 25 2026`, `25-Oct-2026`, and `25 October 2026`) now produce calendar events. Contributed by [@SamDevlab](https://github.com/SamDevlab) in [#65](https://github.com/crisptech/Latheport/pull/65).
 - **Fixed: CSV and TSV rows wider than the header** keep extra cells in named columns and report how many rows needed them. Contributed by [@shubhamm1210](https://github.com/shubhamm1210) in [#64](https://github.com/crisptech/Latheport/pull/64).
 - **Fixed: whole numbers beyond 64 bits to PLIST and SQLite** (such as `123456789012345678901234567890` in a JSON file) no longer stop the conversion with "didn't work" or "Python int too large to convert to SQLite INTEGER". They are stored as text with the same digits, and a note names the fields. Contributed by [@dongheun89](https://github.com/dongheun89) in [#63](https://github.com/crisptech/Latheport/pull/63).
 - **Fixed: the PDF note said page labels weren't kept, but they are.** Choosing pages, turning them round, splitting and compressing keep them, so the note now names only accessibility tags as lost, and a test reads the labels back from the result so the two can't drift apart again. Contributed by [@juanjopolo25](https://github.com/juanjopolo25) in [#62](https://github.com/crisptech/Latheport/pull/62).
