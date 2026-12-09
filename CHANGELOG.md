@@ -4,6 +4,7 @@ Newest first. Each entry is dated by when it landed.
 
 ## Unreleased
 
+- **XML conversions** now say when interleaved children are regrouped by name or text after a child is moved.
 - **Fixed: tasks (`VTODO`) and journal entries (`VJOURNAL`) in a calendar** were dropped without a word when converting to CSV or JSON; the conversion now says how many were left out, and a calendar without them gains no note. Reading tasks as rows is still to come.
 - **Fixed: JSON to Excel with a whole number longer than 15 digits** (such as `12345678901234567`) no longer stores it as a rounded number: it is written as text, so the digits survive, and a note names the fields.
 - **Fixed: dotted keys that collide with nested keys** when converting structured data to tables now keep both values in numbered columns, with consistent column names across rows. Contributed by [@SamDevlab](https://github.com/SamDevlab) in [#67](https://github.com/crisptech/Latheport/pull/67).
